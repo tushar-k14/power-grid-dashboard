@@ -1,0 +1,52 @@
+version: "3.9"
+
+# ── services ──────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Python / Dash / gunicorn ────────────────────────────────────────────────
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: power_grid_server
+    restart: unless-stopped
+    environment:
+      DATA_PATH: /data/household_power_consumption.txt
+      DASH_DEBUG: ${DASH_DEBUG:-false}
+      WORKERS:    ${WORKERS:-1}
+    volumes:
+      # mount the local data/ folder read-only into the container
+      - ./data:/data:ro
+    expose:
+      - "8050"
+    networks:
+      - grid_net
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8050/"]
+      interval: 30s
+      timeout: 10s
+      retries:  5
+      # first startup loads 2M rows + trains model — give it plenty of time
+      start_period: 120s
+
+  # ── nginx reverse proxy ─────────────────────────────────────────────────────
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: power_grid_nginx
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      server:
+        condition: service_healthy
+    networks:
+      - grid_net
+
+# ── shared network ────────────────────────────────────────────────────────────
+
+networks:
+  grid_net:
+    driver: bridge

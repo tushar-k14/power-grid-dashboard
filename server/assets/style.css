@@ -1,0 +1,132 @@
+/* Power Grid Anomaly Monitor — custom styles */
+
+/* ── fonts + base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── control labels ─────────────────────────────────────────────────────────── */
+.ctrl-label {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #64748B;
+  margin-bottom: 7px;
+}
+
+/* ── quick-select buttons ───────────────────────────────────────────────────── */
+.quick-btn {
+  background: transparent;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1A56DB;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.quick-btn:hover {
+  background: #DBEAFE;
+  border-color: #3B82F6;
+}
+
+.quick-btn:active {
+  background: #BFDBFE;
+}
+
+/* ── export csv button ──────────────────────────────────────────────────────── */
+.export-btn {
+  background: #1A56DB;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: .01em;
+  transition: background 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.export-btn:hover {
+  background: #1E40AF;
+}
+
+.export-btn:active {
+  background: #1E3A8A;
+}
+
+/* ── date range picker tweaks ───────────────────────────────────────────────── */
+.DateRangePickerInput {
+  border-radius: 7px !important;
+  border-color: #CBD5E1 !important;
+  background: #FFFFFF !important;
+}
+
+.DateInput_input {
+  font-family: inherit !important;
+  font-size: 0.84rem !important;
+  color: #1E293B !important;
+  font-weight: 500 !important;
+}
+
+.DateInput_input__focused {
+  border-bottom: 2px solid #1A56DB !important;
+}
+
+.CalendarDay__selected,
+.CalendarDay__selected:hover {
+  background: #1A56DB !important;
+  border-color: #1A56DB !important;
+}
+
+.CalendarDay__selected_span {
+  background: #DBEAFE !important;
+  border-color: #93C5FD !important;
+  color: #1E293B !important;
+}
+
+.DayPickerNavigation_button:hover {
+  border-color: #1A56DB !important;
+}
+
+/* ── table row hover ────────────────────────────────────────────────────────── */
+.dash-spreadsheet-container .dash-spreadsheet-inner tr:hover td {
+  background: #EFF6FF !important;
+  cursor: default;
+}
+
+/* ── metric card number ─────────────────────────────────────────────────────── */
+[id^="m-"] {
+  transition: color 0.3s;
+}
+
+/* ── hide plotly modebar ────────────────────────────────────────────────────── */
+.js-plotly-plot .plotly .modebar {
+  display: none !important;
+}
+
+/* ── scrollbar (webkit) ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ── responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .DateRangePicker,
+  .DateRangePickerInput { width: 100%; }
+}

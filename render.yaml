@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: power-grid-anomaly
+    env: python
+    plan: standard            # free tier (512 MB) is too tight for 2M-row CSV
+    rootDir: server           # Render builds from the server/ subdirectory
+    buildCommand: pip install -r requirements.txt
+    startCommand: >
+      gunicorn app:server
+      --workers 1
+      --bind 0.0.0.0:$PORT
+      --timeout 120
+      --preload
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DATA_PATH
+        value: /data/household_power_consumption.txt
